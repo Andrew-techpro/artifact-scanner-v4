@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artifact Scanner</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #1e1e1e; padding: 40px; border-radius: 20px; text-align: center; width: 320px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .btn { background: #3b82f6; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; }
+        .btn:disabled { background: #555; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Artifact Scanner</h2>
+        <form action="/analyze" method="POST" enctype="multipart/form-data" id="uploadForm">
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit" class="btn" id="submitBtn">Analyze Artifact</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const btn = document.getElementById('submitBtn');
+        form.onsubmit = () => {
+            btn.disabled = true;
+            btn.innerText = "Analyzing... Please wait";
+        };
+    </script>
+</body>
+</html>
